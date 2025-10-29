@@ -1,0 +1,69 @@
+import java.util.Scanner;
+class LengthException extends Exception {
+    public LengthException(String message) {
+        super(message);
+    }
+}
+class FailedException extends Exception {
+    public FailedException(String message) {
+        super(message);
+    }
+}
+class NotFirstClassException extends Exception {
+    public NotFirstClassException(String message) {
+        super(message);
+    }
+}
+class Student {
+    String name;
+    int m1, m2, m3;
+
+    public Student(String name, int m1, int m2, int m3) {
+        this.name = name;
+        this.m1 = m1;
+        this.m2 = m2;
+        this.m3 = m3;
+    }
+
+    public void checkStudent() throws LengthException, FailedException, NotFirstClassException {
+        if (name.length() > 7) {
+            throw new LengthException(" Name length greater than 7 characters!");
+        }
+        double avg = (m1 + m2 + m3) / 3.0;
+        System.out.println("Average Marks: " + avg);
+        if (avg < 50) {
+            throw new FailedException(" Student has failed (Average < 50)");
+        } else if (avg < 75 && avg >= 50) {
+            throw new NotFirstClassException("Student is not First Class (Average < 75)");
+        } else {
+            System.out.println("Student is First Class!");
+        }
+    }
+}
+public class StudentExceptionDemo {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        try {
+            System.out.print("Enter student name: ");
+            String name = sc.nextLine();
+
+            System.out.print("Enter mark 1: ");
+            int m1 = sc.nextInt();
+            System.out.print("Enter mark 2: ");
+            int m2 = sc.nextInt();
+            System.out.print("Enter mark 3: ");
+            int m3 = sc.nextInt();
+
+            Student s = new Student(name, m1, m2, m3);
+            s.checkStudent();
+
+        } catch (LengthException | FailedException | NotFirstClassException e) {
+            System.out.println(e.getMessage());
+        } catch (Exception e) {
+            System.out.println("Unexpected error: " + e);
+        }
+
+        sc.close();
+    }
+}
